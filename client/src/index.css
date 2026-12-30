@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --radius: 0.8rem;
+  --background: #f5f7f6;
+  --foreground: #1c2b27;
+  --card: #ffffff;
+  --card-foreground: #1c2b27;
+  --popover: #ffffff;
+  --popover-foreground: #1c2b27;
+  --primary: #17684f;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf1ed;
+  --secondary-foreground: #224b3d;
+  --muted: #edf2ef;
+  --muted-foreground: #63736c;
+  --accent: #e2eee8;
+  --accent-foreground: #14563f;
+  --destructive: #b42318;
+  --border: #dce6e0;
+  --input: #cbd8d0;
+  --ring: #3c9675;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/40; }
+  html { min-width: 320px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply m-0 min-h-screen bg-background text-foreground font-sans antialiased; line-height: 1.55; }
+  #root { min-height: 100vh; }
+  h1, h2, h3, h4 { @apply tracking-tight; }
+  a { @apply transition-colors; }
+  button, input, textarea, select { font: inherit; }
+  ::selection { background: #cce8d9; color: #143d2d; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
